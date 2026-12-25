@@ -1,0 +1,46 @@
+name: Booking checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  workflow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: uefbms_ci
+          MYSQL_ROOT_PASSWORD: local-ci-only
+          MYSQL_USER: booking
+          MYSQL_PASSWORD: local-ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=15
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: uefbms_ci
+      DB_USER: booking
+      DB_PASS: local-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP and Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-cli php-mysql php-mbstring
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          npx playwright-core install --with-deps chromium
+      - name: Check syntax and validation
+        run: |
+          for file in *.php public/*.php qa/*.php; do php -l "$file"; done
+          node --check public/app.js
+          php qa/validation.php
+      - name: Test all roles on a fresh database
+        run: |
+          cat schema.sql demo.sql qa/fixture.sql | MYSQL_PWD="$DB_PASS" mysql -h "$DB_HOST" -u "$DB_USER" "$DB_NAME"
+          php -S 127.0.0.1:18349 -t public > /tmp/booking.log 2>&1 &
+          trap 'kill "$!"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:18349/ -o /dev/null
+          node qa/workflow.cjs

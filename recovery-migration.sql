@@ -1,0 +1,4 @@
+ALTER TABLE users
+ ADD COLUMN backup_hashes TEXT NULL,
+ ADD COLUMN reset_hash CHAR(64) NULL,
+ ADD COLUMN reset_expires BIGINT NOT NULL DEFAULT 0;

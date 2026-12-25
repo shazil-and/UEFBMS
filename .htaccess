@@ -1,0 +1,3 @@
+# Protect private project files when the project is inside Apache's htdocs.
+RewriteEngine On
+RewriteRule ^(?!public(?:/|$)) - [F,L]
