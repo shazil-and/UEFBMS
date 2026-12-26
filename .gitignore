@@ -22,3 +22,5 @@ qa/*.py
 qa/*.sh
 uefbms-outbox/
 reset-*.txt
+demo/dist/
+demo/node_modules.partial/

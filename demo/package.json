@@ -1,0 +1,1 @@
+{"private":true,"name":"uefbms-demo","type":"module","dependencies":{"@php-wasm/universal":"3.1.72","@php-wasm/web-8-3":"3.1.72","esbuild":"0.25.12"}}

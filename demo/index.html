@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UEFBMS · Interactive demo</title>
+<link rel="icon" href="mark.svg">
+<style>
+@font-face{font-family:DM;src:url(dm-sans.woff2)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#fff9ea;color:#121b53;font:15px DM,system-ui}
+header{background:#121b53;color:#fff9ea;display:flex;align-items:center;gap:12px;padding:10px 22px;flex-wrap:wrap;border-bottom:1px solid #ffffff40}
+header strong{font-size:16px;display:flex;gap:9px;align-items:center}
+strong:before{content:"";width:10px;height:10px;border-radius:50%;background:#ff552e}
+label{margin-left:auto}
+select,button,a{font:600 14px DM,system-ui;color:inherit;padding:8px 12px;border-radius:7px;border:1px solid #ffffff60;background:transparent;cursor:pointer;text-decoration:none}
+select{background:#fff9ea;color:#121b53;margin-left:6px}
+button:hover,a:hover{background:#ffffff20}
+iframe{width:100%;border:0;flex:1;min-height:0}
+main{margin:auto;max-width:430px;text-align:center;padding:24px}
+main img{width:64px}
+main progress{accent-color:#ff552e;width:100%}
+@media(max-width:780px){header{gap:6px;padding:8px 12px}header span{display:none}header strong{font-size:14px}label{font-size:0}select,button,a{font-size:13px;padding:7px 5px;margin:0}}
+@media(max-width:530px){header strong{display:none}label{margin:0 auto 0 0}}
+</style>
+<header><strong>Live demo</strong><span>Sample data · Refresh to start over</span>
+<label>Try a role <select id="role" aria-label="Try a role" disabled><option value="1">Requester</option><option value="2">Event Coordinator</option><option value="3">Facility Manager</option><option value="4">Administrator</option></select></label>
+<button onclick="location.reload()">Reset</button><a target="_blank" rel="noopener" href="https://github.com/shazil-and/UEFBMS">GitHub ↗</a></header>
+<main><img src="mark.svg" alt=""><h1>Campus booking demo</h1>
+<p id="loading" role="status">Loading PHP and a private sample database in your browser…</p><progress></progress>
+<p>Use fictional details only. Your changes stay in this tab and disappear on refresh.</p></main>
+<iframe hidden title="University event and facility booking"></iframe>
+<script type="module" src="main.js"></script>
+</html>
