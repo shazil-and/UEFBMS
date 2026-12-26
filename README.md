@@ -2,7 +2,11 @@
 
 A PHP and MySQL application for scheduling campus events. Student groups can propose events for the same room and time. A coordinator chooses a proposal, a facility manager confirms the booking, and the system brings eligible alternatives back for review if the room becomes available again.
 
-[Try it locally](#run-a-local-demo) · [Approval history](docs/images/approval.png) · [Mobile view](docs/images/mobile.png) · [Automated checks](.github/workflows/checks.yml)
+[**Launch live demo**](https://shazil-and.github.io/UEFBMS/) · [Run locally](#run-a-local-demo) · [Approval history](docs/images/approval.png) · [Mobile view](docs/images/mobile.png) · [Automated checks](.github/workflows/checks.yml)
+
+**Try a booking conflict.** Switch to **Event Coordinator**, open **Proposal queue** and approve **Design critique**. Switch to **Facility Manager**, open **Facility queue** and reject it with a reason. As **Requester**, open **Notifications** to see why **Introduction to Python** was rejected and then reopened.
+
+The GitHub Pages demo runs PHP in your browser using [WordPress Playground’s PHP WebAssembly runtime](https://github.com/WordPress/wordpress-playground) and a temporary SQLite database. Each tab gets its own sample data. Refresh to reset. The [demo build](demo/build.mjs) replaces sign-in with a role selector. Run the PHP/MySQL application locally to try accounts, two-factor authentication, recovery and persistent multi-user bookings.
 
 ![Requester dashboard showing six booking states and upcoming campus events](docs/images/dashboard.png)
 
